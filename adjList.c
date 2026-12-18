@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "adjList.h"
 
-// ê³µë°± ê·¸ë˜í”„ë¥¼ ìƒì„±í•˜ëŠ” ì—°ì‚°
+// °ø¹é ±×·¡ÇÁ¸¦ »ı¼ºÇÏ´Â ¿¬»ê
 void createGraph(graphType* g) {
     int v;
     g->n = 0;
@@ -13,22 +13,22 @@ void createGraph(graphType* g) {
     }
 }
 
-// ê·¸ë˜í”„ gì— ì •ì  vë¥¼ ì‚½ì…í•˜ëŠ” ì—°ì‚°
+// ±×·¡ÇÁ g¿¡ Á¤Á¡ v¸¦ »ğÀÔÇÏ´Â ¿¬»ê
 void insertVertex(graphType* g, int v) {
     if (((g->n) + 1) > MAX_VERTEX) {
-        printf("\n ê·¸ë˜í”„ ì •ì ì˜ ê°œìˆ˜ë¥¼ ì´ˆê³¼í•˜ì˜€ìŠµë‹ˆë‹¤!");
+        printf("\n ±×·¡ÇÁ Á¤Á¡ÀÇ °³¼ö¸¦ ÃÊ°úÇÏ¿´½À´Ï´Ù!");
         return;
     }
 
     g->n++;
 }
 
-// ê·¸ë˜í”„ gì— ê°„ì„  (u, v)ë¥¼ ì‚½ì…í•˜ëŠ” ì—°ì‚°
+// ±×·¡ÇÁ g¿¡ °£¼± (u, v)¸¦ »ğÀÔÇÏ´Â ¿¬»ê
 void insertEdge(graphType* g, int u, int v) {
     graphNode* node;
 
     if (u >= g->n || v >= g->n) {
-        printf("\n ê·¸ë˜í”„ì— ì—†ëŠ” ì •ì ì…ë‹ˆë‹¤!");
+        printf("\n ±×·¡ÇÁ¿¡ ¾ø´Â Á¤Á¡ÀÔ´Ï´Ù!");
         return;
     }
 
@@ -38,13 +38,13 @@ void insertEdge(graphType* g, int u, int v) {
     g->adjList_H[u] = node;
 }
 
-// ê·¸ë˜í”„ gì˜ ê° ì •ì ì— ëŒ€í•œ ì¸ì ‘ ë¦¬ìŠ¤íŠ¸ë¥¼ ì¶œë ¥í•˜ëŠ” ì—°ì‚°
+// ±×·¡ÇÁ gÀÇ °¢ Á¤Á¡¿¡ ´ëÇÑ ÀÎÁ¢ ¸®½ºÆ®¸¦ Ãâ·ÂÇÏ´Â ¿¬»ê
 void print_adjList(graphType* g) {
     int i;
     graphNode* p;
 
     for (i = 0; i < g->n; i++) {
-        printf("\n\t\tì •ì  %cì˜ ì¸ì ‘ ë¦¬ìŠ¤íŠ¸", i + 65);
+        printf("\n\t\tÁ¤Á¡ %cÀÇ ÀÎÁ¢ ¸®½ºÆ®", i + 65);
 
         p = g->adjList_H[i];
 
@@ -54,3 +54,4 @@ void print_adjList(graphType* g) {
         }
     }
 }
+
